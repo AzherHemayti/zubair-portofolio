@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Muhammad Zubair — Professional Framer Designer crafting modern, interactive web experiences."/>
+<meta name="author" content="Muhammad Zubair"/>
+<meta name="theme-color" content="#5B4AE0"/>
+<title>Muhammad Zubair — Framer Designer</title>
+
+<!-- ✦ MZ Favicon — shows in browser tab -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%235B4AE0'/%3E%3Crect x='5.5' y='5.5' width='69' height='69' rx='13' fill='none' stroke='white' stroke-opacity='.12' stroke-width='1.5'/%3E%3Cpolyline points='13,62 13,18 28,46 43,18 43,62' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='49,18 67,18 49,62 67,62' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+
+<style>
+/* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+:root {
+  --bg:      #07090F;
+  --surf:    #0E1019;
+  --card:    #121520;
+  --card2:   #181D2C;
+  --border:  rgba(255,255,255,.07);
+  --bord2:   rgba(255,255,255,.13);
+  --acc:     #5B4AE0;
+  --acc-lt:  #8B7FF5;
+  --glow:    rgba(91,74,224,.18);
+  --txt:     #F0EEFF;
+  --txt2:    #A8A6C0;
+  --muted:   #6B6888;
+  --muted2:  #38364E;
+  --font:    -apple-system,BlinkMacSystemFont,'Segoe UI Variable','Segoe UI',system-ui,sans-serif;
+  --nav-h:   64px;
+  --r1:6px; --r2:12px; --r3:18px; --r4:24px; --r5:32px;
+}
+html.light {
+  --bg:#F8F7FF; --surf:#FFFFFF; --card:#EDEAFF; --card2:#E4E0FF;
+  --border:rgba(0,0,0,.07); --bord2:rgba(0,0,0,.13);
+  --acc:#5240D0; --acc-lt:#7A6FEC; --glow:rgba(82,64,208,.12);
+  --txt:#0D0B1A; --txt2:#3A3854; --muted:#6B6888; --muted2:#C0BECF;
+}
+
+/* ════════════════════════════════════════
+   RESET
+════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:16px;line-height:1.6;
+  background:var(--bg);color:var(--txt);overflow-x:hidden;
+  transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+ul{list-style:none}
+img,svg{display:block}
+input,textarea,select{font-family:inherit;font-size:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:4px}
+
+/* ════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════ */
+@media(hover:hover){
+  body{cursor:none}
+  #cr,#crr{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+  #cr{width:10px;height:10px;background:var(--acc);transition:width .25s,height .25s}
+  #crr{width:34px;height:34px;border:1.5px solid var(--acc);opacity:.45;transition:width .3s,height .3s,opacity .3s}
+  body.ch #cr{width:14px;height:14px}
+  body.ch #crr{width:50px;height:50px;opacity:.65}
+}
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.25rem,4vw,3.5rem);
+  border-bottom:1px solid transparent;
+  transition:background .35s,border-color .35s,backdrop-filter .35s;
+}
+.nav.on{
+  background:rgba(7,9,15,.88);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom-color:var(--border);
+}
+html.light .nav.on{background:rgba(248,247,255,.9)}
+
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.05rem;font-weight:700;letter-spacing:-.03em;color:var(--txt);
+  flex-shrink:0;
+}
+.logo .dot{color:var(--acc)}
+
+.nav-mid{
+  display:flex;gap:2px;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nl{
+  padding:.44rem .9rem;border-radius:100px;
+  font-size:.84rem;font-weight:500;color:var(--muted);
+  transition:color .2s,background .2s;white-space:nowrap;
+}
+.nl:hover{color:var(--txt)}
+.nl.a{color:var(--txt);background:var(--card)}
+
+.nav-r{display:flex;align-items:center;gap:.6rem}
+
+.tbtn{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--border);
+  font-size:.95rem;color:var(--txt2);
+  transition:border-color .2s,color .2s;
+}
+.tbtn:hover{border-color:var(--acc);color:var(--acc)}
+
+.hire{
+  padding:.5rem 1.2rem;border-radius:100px;
+  background:var(--acc);color:#fff;
+  font-size:.82rem;font-weight:600;
+  transition:background .2s,box-shadow .2s;
+}
+.hire:hover{background:var(--acc-lt);box-shadow:0 4px 20px var(--glow)}
+
+.hbg{
+  display:none;width:40px;height:40px;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r1);
+}
+.hbg span{
+  width:18px;height:1.5px;background:var(--txt);border-radius:2px;
+  transition:transform .3s,opacity .3s;
+}
+.hbg.op span:nth-child(1){transform:translateY(6.5px)rotate(45deg)}
+.hbg.op span:nth-child(2){opacity:0}
+.hbg.op span:nth-child(3){transform:translateY(-6.5px)rotate(-45deg)}
+
+/* ════════════════════════════════════════
+   MOBILE DRAWER
+════════════════════════════════════════ */
+.drw{
+  position:fixed;inset:0;z-index:800;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;
+  transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.drw.op{transform:none}
+.drw a{font-size:2rem;font-weight:700;letter-spacing:-.04em;color:var(--muted);transition:color .2s}
+.drw a:hover,.drw a.a{color:var(--txt)}
+.drw .dcta{
+  margin-top:.5rem;font-size:1rem;font-weight:600;
+  padding:.7rem 2.5rem;border-radius:100px;background:var(--acc);color:#fff;
+}
+.drw-soc{display:flex;gap:.75rem;margin-top:.75rem}
+.drw-soc a{
+  width:42px;height:42px;border-radius:var(--r2);
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:color .2s,border-color .2s;
+}
+.drw-soc a:hover{color:var(--txt);border-color:var(--bord2)}
+.drw-soc svg{width:18px;height:18px;fill:currentColor}
+
+/* ════════════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════════════ */
+.pg{display:none;min-height:100vh;padding-top:var(--nav-h)}
+.pg.a{display:block;animation:pgin .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ════════════════════════════════════════
+   UTILS
+════════════════════════════════════════ */
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem)}
+.eye{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acc-lt);margin-bottom:.8rem;
+}
+.eye::before{content:'';width:16px;height:1.5px;background:var(--acc)}
+h2.h{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.08;color:var(--txt);margin-bottom:.75rem}
+p.desc{font-size:.975rem;color:var(--txt2);line-height:1.82;max-width:480px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.6rem;border-radius:100px;
+  font-size:.875rem;font-weight:600;
+  transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap;
+}
+.bp{background:var(--acc);color:#fff}
+.bp:hover{background:var(--acc-lt);transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.bs{background:var(--card);color:var(--txt2);border:1px solid var(--border)}
+.bs:hover{border-color:var(--acc);color:var(--txt);transform:translateY(-1px)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}
+.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ════════════════════════════════════════
+   HOME
+════════════════════════════════════════ */
+#ph{display:none;position:relative;overflow:hidden}
+#ph.a{display:block}
+.hgrid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(91,74,224,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(91,74,224,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black 15%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black 15%,transparent 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.b1{width:460px;height:460px;background:rgba(91,74,224,.1);top:-80px;left:-60px;animation:blb 10s ease-in-out infinite}
+.b2{width:340px;height:340px;background:rgba(139,127,245,.07);bottom:-40px;right:-40px;animation:blb 13s ease-in-out infinite reverse}
+@keyframes blb{0%,100%{transform:translate(0,0)scale(1)}40%{transform:translate(28px,-18px)scale(1.05)}70%{transform:translate(-18px,16px)scale(.96)}}
+
+.hero{
+  position:relative;z-index:1;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;flex-direction:column;justify-content:center;
+  padding:4rem clamp(1.25rem,4vw,3.5rem) 6rem;
+  max-width:1160px;margin:0 auto;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acc-lt);background:var(--glow);border:1px solid rgba(91,74,224,.28);
+  border-radius:100px;padding:.4rem 1rem;margin-bottom:2rem;width:fit-content;
+}
+.bdot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hname{
+  font-size:clamp(3rem,10vw,8.5rem);font-weight:800;
+  letter-spacing:-.05em;line-height:.9;margin-bottom:1.75rem;
+}
+.hname .l1{display:block;color:var(--txt)}
+.hname .l2{
+  display:block;
+  background:linear-gradient(120deg,var(--acc) 0%,#A78BFA 55%,#DDD6FE 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hbody{display:flex;align-items:flex-start;gap:clamp(2rem,5vw,5rem);margin-bottom:3rem;flex-wrap:wrap}
+.htag{font-size:clamp(.9rem,1.6vw,1.1rem);color:var(--txt2);line-height:1.78;max-width:420px}
+.htag strong{color:var(--txt);font-weight:600}
+.hnums{display:flex;gap:2.5rem;flex-wrap:wrap;align-self:center}
+.hn-n{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.04em;color:var(--txt);line-height:1}
+.hn-l{font-size:.7rem;color:var(--muted);margin-top:.2rem;letter-spacing:.04em;text-transform:uppercase}
+.hbtns{display:flex;gap:.85rem;flex-wrap:wrap}
+.hscr{
+  position:absolute;bottom:2.5rem;left:clamp(1.25rem,4vw,3.5rem);
+  display:flex;align-items:center;gap:.65rem;
+  font-size:.7rem;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;
+}
+.hscrl{width:32px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+.aw{
+  display:grid;grid-template-columns:minmax(260px,320px) 1fr;
+  gap:clamp(2.5rem,5vw,5rem);align-items:start;
+  padding:clamp(3rem,6vw,5.5rem) 0;
+}
+.pcard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r5);padding:2.25rem;position:relative;overflow:hidden;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:12%;right:12%;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--acc),transparent);
+}
+.pavt{
+  width:80px;height:80px;border-radius:var(--r3);
+  background:linear-gradient(135deg,var(--acc),#9B8FF7);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;
+}
+.pn{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.18rem}
+.pr{font-size:.82rem;color:var(--acc-lt);margin-bottom:1.6rem}
+.pdiv{height:1px;background:var(--border);margin-bottom:1.6rem}
+.pst{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.ps-n{font-size:1.7rem;font-weight:800;letter-spacing:-.04em;color:var(--txt);line-height:1}
+.ps-l{font-size:.7rem;color:var(--muted);margin-top:.2rem;letter-spacing:.02em}
+.ptags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--border)}
+.ptag{
+  font-size:.67rem;font-weight:600;letter-spacing:.04em;
+  background:var(--glow);border:1px solid rgba(91,74,224,.2);
+  color:var(--acc-lt);border-radius:100px;padding:.26rem .68rem;
+}
+.abt p{font-size:.95rem;color:var(--txt2);line-height:1.85;margin-bottom:1rem}
+
+.tl{margin-top:2.5rem}
+.tl-hd{font-size:.95rem;font-weight:700;color:var(--txt);margin-bottom:1.4rem}
+.ti{display:flex;gap:1.1rem;padding-bottom:1.6rem;position:relative}
+.ti:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--border)}
+.tdot{
+  flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:var(--glow);border:1.5px solid var(--acc);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.64rem;font-weight:700;color:var(--acc-lt);z-index:1;position:relative;
+}
+.tyr{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.22rem}
+.th4{font-size:.9rem;font-weight:600;margin-bottom:.28rem}
+.tp{font-size:.82rem;color:var(--txt2);line-height:1.65}
+
+/* ════════════════════════════════════════
+   SERVICES
+════════════════════════════════════════ */
+.shdr{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.scard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r4);padding:1.85rem;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.scard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.scard:hover{border-color:rgba(91,74,224,.45);transform:translateY(-4px);box-shadow:0 12px 36px var(--glow)}
+.scard:hover::after{opacity:1}
+.sico{
+  width:46px;height:46px;border-radius:var(--r1);
+  background:var(--glow);border:1px solid rgba(91,74,224,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1.2rem;position:relative;z-index:1;
+}
+.scard h3{font-size:.95rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.5rem;color:var(--txt);position:relative;z-index:1}
+.scard p{font-size:.83rem;color:var(--muted);line-height:1.72;position:relative;z-index:1}
+.stag{
+  display:inline-block;margin-top:1.1rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--acc-lt);background:var(--glow);border:1px solid rgba(91,74,224,.2);
+  border-radius:100px;padding:.25rem .7rem;position:relative;z-index:1;
+}
+.proc{
+  background:var(--surf);border:1px solid var(--border);
+  border-radius:var(--r5);padding:clamp(2rem,4vw,3rem);margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.proc-t{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;text-align:center;margin-bottom:2rem}
+.proc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem}
+.pstep{text-align:center}
+.pnum{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--glow);border:1.5px solid var(--acc);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:800;color:var(--acc-lt);margin:0 auto 1rem;
+}
+.pstep h4{font-size:.9rem;font-weight:700;margin-bottom:.35rem}
+.pstep p{font-size:.8rem;color:var(--muted);line-height:1.65}
+
+/* ════════════════════════════════════════
+   PROJECTS
+════════════════════════════════════════ */
+.phdr{padding:clamp(3rem,6vw,5rem) 0 2rem}
+.pfrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.pf{
+  padding:.42rem 1rem;border-radius:100px;
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;
+  border:1px solid var(--border);color:var(--muted);background:var(--card);
+  transition:all .2s;
+}
+.pf:hover{color:var(--txt);border-color:var(--muted2)}
+.pf.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.pjcard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r4);overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.pjcard:hover{border-color:rgba(91,74,224,.45);transform:translateY(-5px);box-shadow:0 14px 42px var(--glow)}
+.pjcard.hid{display:none}
+.pthumb{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
+.t1{background:linear-gradient(135deg,#12103A,#2A1E70)}
+.t2{background:linear-gradient(135deg,#0F1B30,#1B3A60)}
+.t3{background:linear-gradient(135deg,#1A0F35,#3F1870)}
+.t4{background:linear-gradient(135deg,#0F2418,#1B4530)}
+.t5{background:linear-gradient(135deg,#2A0F0F,#6A1A1A)}
+.t6{background:linear-gradient(135deg,#1A1A0F,#3A3A1A)}
+.pcat{
+  position:absolute;top:.7rem;right:.7rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--acc-lt);background:rgba(91,74,224,.16);
+  border:1px solid rgba(91,74,224,.28);border-radius:100px;padding:.22rem .6rem;
+}
+.pinf{padding:1.25rem 1.25rem .5rem}
+.pinf h3{font-size:.95rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.35rem}
+.pinf p{font-size:.82rem;color:var(--muted);line-height:1.62}
+.pfoot{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem 1.25rem;flex-wrap:wrap;gap:.5rem}
+.tgs{display:flex;gap:.35rem;flex-wrap:wrap}
+.xtag{font-size:.65rem;color:var(--muted2);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:100px;padding:.2rem .5rem}
+html.light .xtag{background:rgba(0,0,0,.04)}
+.plnk{font-size:.75rem;font-weight:700;color:var(--acc-lt);display:flex;align-items:center;gap:.3rem;transition:gap .2s}
+.plnk:hover{gap:.6rem}
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+.clayout{
+  display:grid;grid-template-columns:1fr 1.5fr;
+  gap:clamp(2.5rem,5vw,5rem);align-items:start;
+  padding:clamp(3rem,6vw,5.5rem) 0;
+}
+.cihdr{margin-bottom:1.5rem}
+.cihdr p{font-size:.95rem;color:var(--txt2);line-height:1.8}
+.cicards{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2rem}
+.cicard{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);padding:.88rem 1.1rem;transition:border-color .2s;
+}
+.cicard:hover{border-color:rgba(91,74,224,.35)}
+.ciic{
+  width:40px;height:40px;flex-shrink:0;border-radius:var(--r1);
+  background:var(--glow);border:1px solid rgba(91,74,224,.2);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+.cilbl{font-size:.67rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.14rem}
+.cival{font-size:.87rem;font-weight:500;color:var(--txt)}
+
+/* Social Grid */
+.ssec{margin-top:.25rem}
+.sslbl{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+.ssgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.socc{
+  display:flex;align-items:center;gap:.8rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);padding:.82rem;
+  transition:all .25s;
+}
+.socc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.socc-i{width:36px;height:36px;flex-shrink:0;border-radius:var(--r1);display:flex;align-items:center;justify-content:center}
+.socc-i svg{width:17px;height:17px;fill:currentColor}
+.socc-n{font-size:.8rem;font-weight:600;color:var(--txt);line-height:1.2}
+.socc-h{font-size:.7rem;color:var(--muted)}
+/* Brand hover */
+.swa .socc-i{background:rgba(37,211,102,.12);color:#25D366}
+.swa:hover{border-color:#25D366;background:rgba(37,211,102,.04)}
+.sx .socc-i{background:rgba(255,255,255,.08);color:var(--txt)}
+.sx:hover{border-color:var(--txt);background:var(--card2)}
+.sth .socc-i{background:rgba(255,255,255,.08);color:var(--txt)}
+.sth:hover{border-color:var(--txt);background:var(--card2)}
+.sli .socc-i{background:rgba(10,102,194,.12);color:#0A66C2}
+.sli:hover{border-color:#0A66C2;background:rgba(10,102,194,.04)}
+.sbe .socc-i{background:rgba(23,105,255,.12);color:#1769FF}
+.sbe:hover{border-color:#1769FF;background:rgba(23,105,255,.04)}
+.sdr .socc-i{background:rgba(234,76,137,.12);color:#EA4C89}
+.sdr:hover{border-color:#EA4C89;background:rgba(234,76,137,.04)}
+
+/* Form */
+.fcard{
+  background:var(--surf);border:1px solid var(--border);
+  border-radius:var(--r5);padding:clamp(1.75rem,3vw,2.75rem);
+  position:relative;overflow:hidden;
+}
+.fcard::before{
+  content:'';position:absolute;top:0;left:12%;right:12%;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--acc),transparent);
+}
+.ftit{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;margin-bottom:.3rem}
+.fsub{font-size:.83rem;color:var(--muted);margin-bottom:1.75rem;line-height:1.6}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fld{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.85rem}
+.fld label{font-size:.7rem;font-weight:700;color:var(--txt2);letter-spacing:.06em;text-transform:uppercase}
+.fld input,.fld select,.fld textarea{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r1);padding:.7rem .95rem;
+  color:var(--txt);font-size:.875rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;appearance:none;
+}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted2)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{
+  border-color:var(--acc);box-shadow:0 0 0 3px var(--glow);
+}
+html.light .fld select option{background:#fff;color:#0D0B1A}
+.fld textarea{resize:vertical;min-height:110px;line-height:1.65}
+.fbtn{
+  width:100%;padding:.82rem;border-radius:100px;
+  background:var(--acc);color:#fff;
+  font-size:.875rem;font-weight:700;letter-spacing:.02em;
+  transition:background .2s,transform .2s,box-shadow .2s;margin-top:.25rem;
+}
+.fbtn:hover{background:var(--acc-lt);transform:translateY(-2px);box-shadow:0 8px 28px var(--glow)}
+.fok{display:none;text-align:center;padding:2rem 1rem}
+.fok-i{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(34,197,94,.12);border:2px solid #22c55e;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin:0 auto 1rem;
+}
+.fok h3{font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.fok p{color:var(--muted);font-size:.88rem;line-height:1.65}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+.ft{
+  border-top:1px solid var(--border);
+  padding:1.6rem clamp(1.25rem,4vw,3.5rem);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.77rem;color:var(--muted);flex-wrap:wrap;gap:.75rem;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:900px){
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .proc-g{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  :root{--nav-h:60px}
+  .nav-mid,.hire{display:none}
+  .hbg{display:flex}
+  .aw{grid-template-columns:1fr;gap:2.5rem}
+  .clayout{grid-template-columns:1fr;gap:2.5rem}
+  .ssgrid{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .hero{padding-bottom:5rem}
+  .hbtns{flex-direction:column;width:fit-content}
+}
+@media(max-width:600px){
+  .sgrid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .proc-g{grid-template-columns:1fr 1fr}
+  .ssgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+  .ssgrid{grid-template-columns:1fr}
+  .proc-g{grid-template-columns:1fr}
+  .hname{font-size:clamp(2.8rem,14vw,4.5rem)}
+}
+</style>
+</head>
+<body>
+
+<div id="cr" aria-hidden="true"></div>
+<div id="crr" aria-hidden="true"></div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="nav">
+  <a class="logo" href="javascript:void(0)" onclick="go('home')">
+    <!-- MZ Icon -->
+    <svg width="30" height="30" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="80" height="80" rx="16" fill="#5B4AE0"/>
+      <rect x="5.5" y="5.5" width="69" height="69" rx="11" stroke="white" stroke-opacity=".12" stroke-width="1.5"/>
+      <polyline points="13,62 13,18 28,46 43,18 43,62" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="49,18 67,18 49,62 67,62" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Zubair<span class="dot">.</span>
+  </a>
+
+  <div class="nav-mid">
+    <a class="nl a" data-p="home"     href="javascript:void(0)" onclick="go('home')">Home</a>
+    <a class="nl"   data-p="about"    href="javascript:void(0)" onclick="go('about')">About</a>
+    <a class="nl"   data-p="services" href="javascript:void(0)" onclick="go('services')">Services</a>
+    <a class="nl"   data-p="projects" href="javascript:void(0)" onclick="go('projects')">Projects</a>
+    <a class="nl"   data-p="contact"  href="javascript:void(0)" onclick="go('contact')">Contact</a>
+  </div>
+
+  <div class="nav-r">
+    <button class="tbtn" id="tbtn" aria-label="Toggle theme">🌙</button>
+    <a class="hire" href="javascript:void(0)" onclick="go('contact')">Hire Me ✦</a>
+    <button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ DRAWER ══ -->
+<div class="drw" id="drw">
+  <a class="nl a" data-p="home"     href="javascript:void(0)" onclick="go('home');closeDrw()">Home</a>
+  <a class="nl"   data-p="about"    href="javascript:void(0)" onclick="go('about');closeDrw()">About</a>
+  <a class="nl"   data-p="services" href="javascript:void(0)" onclick="go('services');closeDrw()">Services</a>
+  <a class="nl"   data-p="projects" href="javascript:void(0)" onclick="go('projects');closeDrw()">Projects</a>
+  <a class="nl"   data-p="contact"  href="javascript:void(0)" onclick="go('contact');closeDrw()">Contact</a>
+  <a class="dcta" href="javascript:void(0)" onclick="go('contact');closeDrw()">Hire Me ✦</a>
+  <div class="drw-soc">
+    <a href="javascript:void(0)" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="javascript:void(0)" aria-label="X / Twitter">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="javascript:void(0)" aria-label="Threads">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.95 1.67V6.91a4.85 4.85 0 01-1.18-.22z"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════ -->
+<div id="ph" class="pg a">
+  <div class="hgrid" aria-hidden="true"></div>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="badge rv"><span class="bdot"></span>Available for New Projects</div>
+    <h1 class="hname rv d1"><span class="l1">Muhammad</span><span class="l2">Zubair.</span></h1>
+    <div class="hbody rv d2">
+      <p class="htag"><strong>Framer Designer</strong> crafting interactive, high-converting web experiences that don't just look beautiful — they perform.</p>
+      <div class="hnums">
+        <div><div class="hn-n">50+</div><div class="hn-l">Projects</div></div>
+        <div><div class="hn-n">30+</div><div class="hn-l">Clients</div></div>
+        <div><div class="hn-n">3+</div><div class="hn-l">Years</div></div>
+      </div>
+    </div>
+    <div class="hbtns rv d3">
+      <a href="javascript:void(0)" class="btn bp" onclick="go('projects')">View My Work ↓</a>
+      <a href="javascript:void(0)" class="btn bs" onclick="go('contact')">Let's Talk →</a>
+    </div>
+  </div>
+  <div class="hscr" aria-hidden="true"><div class="hscrl"></div>Scroll</div>
+  <footer class="ft"><span>© 2025 Muhammad Zubair</span><span>Framer Designer · Pakistan</span><a href="javascript:void(0)" onclick="go('contact')">Get in Touch</a></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════ -->
+<div id="pa" class="pg">
+  <div class="w">
+    <div class="aw">
+      <div class="rv">
+        <div class="pcard">
+          <div class="pavt">
+            <svg width="48" height="48" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <polyline points="13,62 13,18 28,46 43,18 43,62" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="49,18 67,18 49,62 67,62" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="pn">Muhammad Zubair</div>
+          <div class="pr">Framer Designer · Creative Developer</div>
+          <div class="pdiv"></div>
+          <div class="pst">
+            <div><div class="ps-n">50+</div><div class="ps-l">Projects</div></div>
+            <div><div class="ps-n">30+</div><div class="ps-l">Clients</div></div>
+            <div><div class="ps-n">3+</div><div class="ps-l">Years Exp.</div></div>
+            <div><div class="ps-n">100%</div><div class="ps-l">Satisfaction</div></div>
+          </div>
+          <div class="ptags">
+            <span class="ptag">Framer</span><span class="ptag">Figma</span>
+            <span class="ptag">UI/UX</span><span class="ptag">Motion</span>
+            <span class="ptag">Webflow</span><span class="ptag">Spline</span>
+          </div>
+        </div>
+      </div>
+      <div class="abt">
+        <div class="eye rv">About Me</div>
+        <h2 class="h rv d1">Design that moves people — literally.</h2>
+        <p class="rv d2">I'm Muhammad Zubair, a Framer-specialized designer based in Pakistan with a deep passion for building web experiences that feel alive. My work lives at the intersection of beautiful visuals and seamless interaction design.</p>
+        <p class="rv d2">From early-stage startups to growing brands, I help clients launch websites that convert, engage, and leave lasting impressions — all built with precision in Framer.</p>
+        <p class="rv d3">Every pixel is intentional. Every animation has purpose. That's the Zubair standard.</p>
+        <div class="tl rv d3">
+          <div class="tl-hd">My Journey</div>
+          <div class="ti"><div class="tdot">22</div><div><div class="tyr">2022 · Karachi, Pakistan</div><div class="th4">Started Freelancing</div><p class="tp">Began my design career on Fiverr and Upwork, focusing on UI/UX and web design for international clients.</p></div></div>
+          <div class="ti"><div class="tdot">23</div><div><div class="tyr">2023 · Remote</div><div class="th4">Specialized in Framer</div><p class="tp">Mastered Framer and delivered 20+ animated, high-converting websites for clients worldwide.</p></div></div>
+          <div class="ti"><div class="tdot">24</div><div><div class="tyr">2024 · Global</div><div class="th4">Scaled to 30+ Clients</div><p class="tp">Expanded to serve US, UK, and EU clients — SaaS sites, portfolios, and landing pages.</p></div></div>
+          <div class="ti"><div class="tdot">25</div><div><div class="tyr">2025 · Present</div><div class="th4">50+ Projects & Growing</div><p class="tp">Currently available — delivering premium Framer experiences for ambitious brands worldwide.</p></div></div>
+        </div>
+        <div style="margin-top:2.25rem" class="rv">
+          <a href="javascript:void(0)" class="btn bp" onclick="go('contact')">Work With Me →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>© 2025 Muhammad Zubair</span><span>Framer Designer · Pakistan</span></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: SERVICES
+══════════════════════════════════ -->
+<div id="ps" class="pg">
+  <div class="w">
+    <div class="shdr">
+      <div class="eye rv">What I Do</div>
+      <h2 class="h rv d1">Services Built for Impact</h2>
+      <p class="desc rv d2">End-to-end Framer design from concept to live — crafted to make your brand unforgettable.</p>
+    </div>
+    <div class="sgrid">
+      <div class="scard rv"><div class="sico">🖥️</div><h3>Custom Framer Websites</h3><p>Fully bespoke, pixel-perfect websites built in Framer — fast, responsive, and visually outstanding.</p><span class="stag">Most Popular</span></div>
+      <div class="scard rv d1"><div class="sico">🚀</div><h3>Landing Page Design</h3><p>High-converting landing pages that make a bold first impression — optimized for leads and sales.</p><span class="stag">High ROI</span></div>
+      <div class="scard rv d2"><div class="sico">✨</div><h3>Animations & Motion</h3><p>Silky micro-interactions and scroll-triggered animations that bring interfaces to life.</p><span class="stag">Signature Skill</span></div>
+      <div class="scard rv d1"><div class="sico">📁</div><h3>Portfolio Websites</h3><p>Personal brand portfolios designed to showcase your work in the most compelling way possible.</p><span class="stag">For Creators</span></div>
+      <div class="scard rv d2"><div class="sico">📱</div><h3>Responsive Design</h3><p>Flawless layouts across every screen — desktop, tablet, and mobile. Always pixel-perfect.</p><span class="stag">Always Included</span></div>
+      <div class="scard rv d3"><div class="sico">🗄️</div><h3>Framer CMS Integration</h3><p>Dynamic websites with Framer CMS — update your blog or listings with ease.</p><span class="stag">Blog & Listings</span></div>
+    </div>
+    <div class="proc rv">
+      <div class="proc-t">How I Work</div>
+      <div class="proc-g">
+        <div class="pstep"><div class="pnum">01</div><h4>Discover</h4><p>Deep-dive call to understand your goals, audience, and vision.</p></div>
+        <div class="pstep"><div class="pnum">02</div><h4>Design</h4><p>Wireframes and high-fidelity Figma mockups, approved by you.</p></div>
+        <div class="pstep"><div class="pnum">03</div><h4>Develop</h4><p>Your design comes to life in Framer with animations built in.</p></div>
+        <div class="pstep"><div class="pnum">04</div><h4>Deliver</h4><p>Final testing, revisions, and launch with full support.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;padding-bottom:clamp(3rem,6vw,5rem)" class="rv">
+      <a href="javascript:void(0)" class="btn bp" onclick="go('contact')">Start a Project →</a>
+    </div>
+  </div>
+  <footer class="ft"><span>© 2025 Muhammad Zubair</span><span>Framer Designer · Pakistan</span></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: PROJECTS
+══════════════════════════════════ -->
+<div id="pp" class="pg">
+  <div class="w">
+    <div class="phdr">
+      <div class="eye rv">Portfolio</div>
+      <h2 class="h rv d1">Selected Work</h2>
+      <p class="desc rv d2">Framer websites built for startups, creators, and brands worldwide.</p>
+    </div>
+    <div class="pfrow rv">
+      <button class="pf a" data-f="all">All Projects</button>
+      <button class="pf" data-f="saas">SaaS</button>
+      <button class="pf" data-f="landing">Landing Page</button>
+      <button class="pf" data-f="portfolio">Portfolio</button>
+      <button class="pf" data-f="ecomm">E-Commerce</button>
+    </div>
+    <div class="pgrid">
+      <div class="pjcard rv" data-c="saas"><div class="pthumb t1">🌐<span class="pcat">SaaS</span></div><div class="pinf"><h3>NovaSpark — SaaS Marketing</h3><p>Full marketing site with animations, pricing tables, and CMS blog.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">CMS</span><span class="xtag">Animation</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+      <div class="pjcard rv d1" data-c="portfolio"><div class="pthumb t2">💼<span class="pcat">Portfolio</span></div><div class="pinf"><h3>CreativeFlow — Animator Portfolio</h3><p>Sleek portfolio with 3D hover effects and interactive case studies.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">Motion</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+      <div class="pjcard rv d2" data-c="ecomm"><div class="pthumb t3">🛍️<span class="pcat">E-Commerce</span></div><div class="pinf"><h3>StyleDrop — Fashion Brand</h3><p>Luxury fashion landing page with immersive scroll experience.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">Figma</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+      <div class="pjcard rv" data-c="landing"><div class="pthumb t4">🏢<span class="pcat">Landing Page</span></div><div class="pinf"><h3>FinFlow — Fintech Landing</h3><p>Clean, trust-building landing page focused on conversion and clarity.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">UI/UX</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+      <div class="pjcard rv d1" data-c="saas"><div class="pthumb t5">🤖<span class="pcat">SaaS</span></div><div class="pinf"><h3>AIdesk — AI Productivity Tool</h3><p>Modern SaaS website with animated demos and feature sections.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">Animation</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+      <div class="pjcard rv d2" data-c="landing"><div class="pthumb t6">🎙️<span class="pcat">Landing Page</span></div><div class="pinf"><h3>PodcastPro — Creator Brand</h3><p>Vibrant podcast brand site with episode listings via Framer CMS.</p></div><div class="pfoot"><div class="tgs"><span class="xtag">Framer</span><span class="xtag">CMS</span></div><a href="javascript:void(0)" class="plnk" onclick="go('contact')">View →</a></div></div>
+    </div>
+    <div style="text-align:center;padding-bottom:clamp(3rem,6vw,5rem)" class="rv">
+      <a href="javascript:void(0)" class="btn bp" onclick="go('contact')">Start Your Project →</a>
+    </div>
+  </div>
+  <footer class="ft"><span>© 2025 Muhammad Zubair</span><span>Framer Designer · Pakistan</span></footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════ -->
+<div id="pc" class="pg">
+  <div class="w">
+    <div class="clayout">
+      <!-- Info -->
+      <div>
+        <div class="cihdr rv">
+          <div class="eye">Get in Touch</div>
+          <h2 class="h">Let's build something great.</h2>
+          <p>Have a project in mind? Fill out the form or reach me directly — I reply within 24 hours.</p>
+        </div>
+        <div class="cicards rv d1">
+          <div class="cicard"><div class="ciic">📧</div><div><div class="cilbl">Email</div><div class="cival">muhammadzubair@email.com</div></div></div>
+          <div class="cicard">
+            <div class="ciic"><svg viewBox="0 0 24 24" width="20" height="20" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+            <div><div class="cilbl">WhatsApp</div><div class="cival">+92300-2631371</div></div>
+          </div>
+          <div class="cicard"><div class="ciic">📍</div><div><div class="cilbl">Location</div><div class="cival">Karachi, Pakistan · Worldwide</div></div></div>
+          <div class="cicard"><div class="ciic">⏱️</div><div><div class="cilbl">Response Time</div><div class="cival">Within 24 hours</div></div></div>
+        </div>
+        <!-- Social Grid -->
+        <div class="ssec rv d2">
+          <div class="sslbl">Find me on</div>
+          <div class="ssgrid">
+            <a href="javascript:void(0)" class="socc swa" aria-label="WhatsApp">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+              <div><div class="socc-n">WhatsApp</div><div class="socc-h">+92300-2631371</div></div>
+            </a>
+            <a href="javascript:void(0)" class="socc sx" aria-label="X Twitter">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+              <div><div class="socc-n">X (Twitter)</div><div class="socc-h">@muhammadzubair</div></div>
+            </a>
+            <a href="javascript:void(0)" class="socc sth" aria-label="Threads">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.95 1.67V6.91a4.85 4.85 0 01-1.18-.22z"/></svg></div>
+              <div><div class="socc-n">Threads</div><div class="socc-h">@muhammadzubair</div></div>
+            </a>
+            <a href="javascript:void(0)" class="socc sli" aria-label="LinkedIn">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+              <div><div class="socc-n">LinkedIn</div><div class="socc-h">Muhammad Zubair</div></div>
+            </a>
+            <a href="javascript:void(0)" class="socc sbe" aria-label="Behance">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.6.41.267.733.623.96 1.06.225.438.34.978.34 1.612 0 .69-.157 1.264-.47 1.723-.313.46-.757.84-1.336 1.14.81.233 1.414.646 1.81 1.24.395.595.592 1.32.592 2.175 0 .693-.13 1.3-.39 1.812-.262.51-.62.926-1.08 1.248-.46.322-.99.567-1.59.733-.6.166-1.228.25-1.882.25H0V4.51h6.938zm-.5 5.504c.556 0 .997-.133 1.323-.4.326-.266.49-.65.49-1.15 0-.293-.056-.535-.168-.727-.112-.19-.26-.345-.44-.46a1.89 1.89 0 00-.64-.24 3.7 3.7 0 00-.75-.074H2.906v3.05h3.532zm.24 5.755c.29 0 .57-.03.83-.09.26-.063.49-.16.69-.295.198-.136.357-.32.476-.547.12-.23.18-.51.18-.847 0-.67-.195-1.154-.585-1.453-.39-.3-.91-.45-1.56-.45H2.906v3.682H6.678zm10.887 1.696c.444.433.998.65 1.664.65.52 0 .966-.13 1.34-.394.376-.263.608-.543.694-.844h2.583c-.414 1.296-1.04 2.222-1.882 2.776-.84.554-1.86.83-3.058.83-.832 0-1.58-.133-2.246-.4-.666-.267-1.232-.644-1.7-1.13-.468-.484-.82-1.063-1.068-1.736-.247-.67-.37-1.404-.37-2.2 0-.77.126-1.487.38-2.15.255-.665.61-1.238 1.07-1.718.46-.48 1.018-.858 1.676-1.13.66-.27 1.398-.404 2.214-.404.9 0 1.694.175 2.38.524.686.348 1.252.818 1.7 1.41.447.594.77 1.28.966 2.066.197.786.262 1.617.196 2.494h-7.688c0 .71.222 1.41.666 1.842zm2.93-6.004c-.355-.383-.882-.575-1.586-.575-.468 0-.855.08-1.163.24-.308.16-.555.35-.746.57-.19.222-.32.453-.393.695-.074.242-.112.464-.112.664h4.7c-.16-.725-.344-1.21-.7-1.594zM17.87 3.26h6.163v1.62H17.87V3.26z"/></svg></div>
+              <div><div class="socc-n">Behance</div><div class="socc-h">muhammadzubair</div></div>
+            </a>
+            <a href="javascript:void(0)" class="socc sdr" aria-label="Dribbble">
+              <div class="socc-i"><svg viewBox="0 0 24 24"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.88 6.684 1.98 7.32 2.36-1.6 4.052-4.124 4.403-6.882zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.017-8.04 6.39 1.73 1.35 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.806zm-9.842-2.53c.228-.387 3.167-5.244 8.48-6.912.1-.032.2-.06.3-.09-.19-.43-.39-.86-.6-1.28-5.33 1.593-10.525 1.53-11.014 1.518l-.002.39c0 2.54.965 4.858 2.533 6.604l.303-.23zm-2.255-7.452c.498.008 4.95.105 9.928-1.24C12.18 8.187 10.73 6.02 10.57 5.788c-2.87 1.354-5.043 3.856-5.66 6.89zm8.177-8.45c.19.273 1.69 2.44 3.48 5.02 3.32-1.243 4.73-3.13 4.9-3.37C18.65 2.89 15.49 1.68 12.08 1.68c-.74 0-1.47.08-2.17.23z"/></svg></div>
+              <div><div class="socc-n">Dribbble</div><div class="socc-h">muhammadzubair</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="fcard rv d2">
+        <div id="fbdy">
+          <div class="ftit">Send a Message</div>
+          <p class="fsub">Tell me about your project — I'll get back with a tailored proposal.</p>
+          <div class="frow">
+            <div class="fld"><label for="fn">Full Name</label><input type="text" id="fn" placeholder="John Smith" autocomplete="name"/></div>
+            <div class="fld"><label for="fe">Email Address</label><input type="email" id="fe" placeholder="john@example.com" autocomplete="email"/></div>
+          </div>
+          <div class="fld"><label for="ft">Project Type</label>
+            <select id="ft"><option value="" disabled selected>Select project type…</option><option>Custom Framer Website</option><option>Landing Page</option><option>Portfolio Website</option><option>Framer CMS Setup</option><option>Animation & Motion</option><option>Other</option></select>
+          </div>
+          <div class="fld"><label for="fb">Budget Range</label>
+            <select id="fb"><option value="" disabled selected>Select budget…</option><option>Under $300</option><option>$300 – $700</option><option>$700 – $1,500</option><option>$1,500+</option></select>
+          </div>
+          <div class="fld"><label for="fm">Message</label><textarea id="fm" placeholder="Describe your project — goals, timeline, references…"></textarea></div>
+          <button type="button" class="fbtn" onclick="sendForm()">Send Message ✦</button>
+        </div>
+        <div class="fok" id="fok">
+          <div class="fok-i">✓</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. I'll review your details and get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>© 2025 Muhammad Zubair</span><span>Framer Designer · Pakistan</span><span>muhammadzubair@email.com</span></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── Cursor ── */
+var cr=document.getElementById('cr'),crr=document.getElementById('crr');
+if(cr&&window.matchMedia('(hover:hover)').matches){
+  var mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cr.style.left=mx+'px';cr.style.top=my+'px'});
+  (function tick(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;crr.style.left=rx+'px';crr.style.top=ry+'px';requestAnimationFrame(tick)})();
+  document.addEventListener('mouseover',function(e){if(e.target.closest('a,button,.scard,.pjcard,.cicard,.socc'))document.body.classList.add('ch')});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('a,button,.scard,.pjcard,.cicard,.socc'))document.body.classList.remove('ch')});
+}
+
+/* ── Nav scroll ── */
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('on',window.scrollY>40)},{passive:true});
+
+/* ── Theme ── */
+var dark=true;
+document.getElementById('tbtn').addEventListener('click',function(){
+  dark=!dark;
+  document.documentElement.classList.toggle('light',!dark);
+  this.textContent=dark?'🌙':'☀️';
+});
+
+/* ── Page map ── */
+var pmap={home:'ph',about:'pa',services:'ps',projects:'pp',contact:'pc'};
+
+/* ── Navigate ── */
+window.go=function(name){
+  Object.values(pmap).forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('a')});
+  var el=document.getElementById(pmap[name]);
+  if(el){el.classList.add('a');window.scrollTo({top:0,behavior:'instant'})}
+  document.querySelectorAll('.nl').forEach(function(a){a.classList.toggle('a',a.dataset.p===name)});
+  setTimeout(initRv,50);
+};
+
+/* ── Drawer ── */
+var drw=document.getElementById('drw'),hbg=document.getElementById('hbg');
+hbg.addEventListener('click',function(){
+  var op=drw.classList.toggle('op');
+  hbg.classList.toggle('op',op);
+  hbg.setAttribute('aria-expanded',op);
+  document.body.style.overflow=op?'hidden':'';
+});
+window.closeDrw=function(){
+  drw.classList.remove('op');hbg.classList.remove('op');
+  hbg.setAttribute('aria-expanded','false');document.body.style.overflow='';
+};
+
+/* ── Reveal ── */
+function initRv(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')});
+  },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.pg.a .rv').forEach(function(el){el.classList.remove('on');io.observe(el)});
+}
+initRv();
+
+/* ── Project filters ── */
+document.querySelectorAll('.pf').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.pf').forEach(function(b){b.classList.remove('a')});
+    btn.classList.add('a');
+    var f=btn.dataset.f;
+    document.querySelectorAll('.pjcard').forEach(function(c){
+      c.classList.toggle('hid',f!=='all'&&c.dataset.c!==f);
+    });
+  });
+});
+
+/* ── Form ── */
+window.sendForm=function(){
+  var n=document.getElementById('fn').value.trim();
+  var e=document.getElementById('fe').value.trim();
+  var m=document.getElementById('fm').value.trim();
+  if(!n||!e||!m){alert('Please fill in your name, email, and message.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Please enter a valid email address.');return}
+  document.getElementById('fbdy').style.display='none';
+  document.getElementById('fok').style.display='block';
+};
+
+})();
+</script>
+</body>
+</html>
